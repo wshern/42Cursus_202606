@@ -1,23 +1,36 @@
-def input_temperature(temp_str: str) -> int:
-    temp_nbr = int(temp_str)
-    if temp_nbr > 40:
-        raise ValueError(f"{temp_nbr}°C is too hot for plants (max 40°C)")
-    elif temp_nbr < 0:
-        raise ValueError(f"{temp_nbr}°C is too cold for plants (min 0°C)")
-    return temp_nbr
+#!/usr/bin/env python3
+
+def garden_operations(operation_number: int) -> None:
+    if operation_number == 0:
+        int("abc")
+    elif operation_number == 1:
+        10 / 0
+    elif operation_number == 2:
+        open("does/not/exist")
+    elif operation_number == 3:
+        "abc" + 1
+    else:
+        return
 
 
-def test_temperature() -> None:
-    print("=== Garden Temperature Checker ===")
-    for value in ["25", "abc", "100", "-50"]:
-        print(f"Input data is '{value}'")
+def test_error_types() -> None:
+    print("=== Garden Error Types Demo ===")
+    for value in [0, 1, 2, 3, 4]:
+        print(f"Testing operation {value}...")
         try:
-            temp = input_temperature(value)
-            print(f"Temperature is now {temp}°C\n")
+            garden_operations(value)
         except ValueError as e:
-            print(f"Caught input_temperature error: {e}\n")
-    print("All tests completed - program didn't crash!")
+            print(f"Caught ValueError: {e}")
+        except ZeroDivisionError as e:
+            print(f"Caught ZeroDivisionError: {e}")
+        except FileNotFoundError as e:
+            print(f"Caught FileNotFoundError: {e}")
+        except TypeError as e:
+            print(f"Caught TypeError: {e}")
+        else:
+            print("Operation completed successfully")
+    print("\nAll error types tested successfully!")
 
 
 if __name__ == "__main__":
-    test_temperature()
+    test_error_types()

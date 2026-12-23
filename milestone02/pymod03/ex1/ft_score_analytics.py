@@ -22,7 +22,8 @@ def main() -> None:
             print(f"Invalid parameter: {scorestr!r}")
         i += 1
     if scorelist == []:
-        return noscore()
+        noscore()
+        return
     playernum: int = len(scorelist)
     totalscore: int = sum(scorelist)
     avgscore: float = totalscore / len(scorelist)

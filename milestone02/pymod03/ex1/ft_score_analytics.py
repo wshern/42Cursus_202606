@@ -12,7 +12,8 @@ def main() -> None:
 
     print("=== Player Score Analytics ===")
     # if len(sys.argv) == 1:
-    #     return noscore()
+    #     noscore()
+    #     return
     while i < len(sys.argv):
         scorestr: str = sys.argv[i]
         try:

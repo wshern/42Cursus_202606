@@ -40,6 +40,5 @@ def main() -> None:
         print(f"Remains in list: [{list_events}]")
 
 
-
 if __name__ == "__main__":
     main()

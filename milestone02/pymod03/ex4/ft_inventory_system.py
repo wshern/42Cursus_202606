@@ -54,15 +54,15 @@ def main() -> None:
         qty: int = inventory[item]
         perc: float = round(qty * 100 / totalqty, 1)
         print(f"Item {item} represents {perc}%")
-    
+
     maxqty = find_minmax(inventory, "max")
     print(f"Item most abundant: {maxqty} with "
           f"quantity {inventory[maxqty]}")
-    
+
     minqty = find_minmax(inventory, "min")
     print(f"Item least abundant: {minqty} with "
           f"quantity {inventory[minqty]}")
-    
+
     inventory.update({"magic_item": 1})
     print(f"Updated inventory: {inventory}")
 

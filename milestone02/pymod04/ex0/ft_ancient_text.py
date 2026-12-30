@@ -12,6 +12,8 @@ def main() -> None:
     try:
         source: typing.IO[str] = open(filename)
     except OSError as e:
+        # FileNotFoundError, PermissionError, IsADirectoryError
+        # are child obj of OSError
         print(f"Error opening file {filename!r}: {e}")
         return
     print("---\n")
@@ -19,6 +21,7 @@ def main() -> None:
         content: str = source.read()
         print(content, end='')
     except (ValueError, OSError) as e:
+        # UnicodeDecodeError is a child obj of ValueError
         print(f"Error reading file: {e}")
     finally:
         source.close()

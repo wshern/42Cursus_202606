@@ -45,7 +45,7 @@ def writefile(filename: str, newcontent: str) -> None:
         return
     finally:
         source.close()
-    print(f"Data saved in file {filename!r}")
+    print(f"Data saved in file {filename!r}.")
 
 
 def main() -> None:
